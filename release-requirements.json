@@ -1,5 +1,29 @@
 {
   "schema": "hatter://acceptance/requirements/v1",
+  "evidencePolicy": {
+    "version": 1,
+    "recording": "Record independently resolved identities in the existing acceptance receipt and product-owner release records. Do not create a parallel acceptance ledger. Policy metadata is not execution or acceptance evidence.",
+    "identities": {
+      "requirements": ["repository", "commit", "path", "sha256", "requirementIds"],
+      "harness": ["commit", "lockSha256", "fixtureSha256", "oracleSha256"],
+      "product": ["version", "manifestSha256", "archiveSha256", "sourceReferences"],
+      "dependencies": ["name", "version", "source", "checksum"],
+      "model": ["acceptanceStatus", "sourceRevision", "artifactSha256", "runtimeReference", "options", "host"]
+    },
+    "publishedBaseline": {
+      "repository": "hathq/hatter-releases",
+      "commit": "7c7865ce9716e62ced5f2e7dd6495f12ed476354",
+      "recordPath": "versions/v0.10.1.json",
+      "version": "0.10.1",
+      "manifestUrl": "https://github.com/hathq/hatter-releases/releases/download/v0.10.1/release-manifest.json",
+      "manifestSha256": "7eb472fa3ddd40bebb9ce4726d16ba3fe793df879a257e1fe0126a4341f95407",
+      "scope": "published-baseline-only"
+    },
+    "updates": "Resolve moving branches or channels once, then retain exact commits and artifact digests for each run. Keep requirement, harness, product, dependency and model versions independent. A provider main branch is not a consumed registry archive. Never replace published release bytes or rewrite historical acceptance evidence.",
+    "installerSelection": "Use the published baseline release assets and checksums, not the installer or INSTALL.md under the product tag, to identify the product version. If installation is part of a later acceptance run, separately pin installerSource and installerSha256 from the product-site installer manifest and verify those exact script bytes; a product release tag does not identify that installer revision.",
+    "modelAcceptance": "A catalog candidate, downloaded model, verified digest or ready process is not accepted semantic inference. Record actual inference acceptance separately for the exact model, runtime and product generation; do not infer it from the published baseline.",
+    "stopping": "Use the applicable versioned owner contracts for deadlines and invocation budgets; unresolved values remain blocked rather than receiving new defaults. Observe exact revisions, decision/origin/causation, resolved or NoChange termination, single-flight observation, unsubscribe and child cleanup where required. Preserve each implementationGap until the released journey actually passes."
+  },
   "requirements": [
     {
       "id": "feedback-audit-independence",
@@ -59,7 +83,7 @@
       "id": "feedback-registry-restart",
       "actions": [],
       "implementationGap": "Independent sem archive consumer is verified, but not the integrated released Hatter restart.",
-      "expectation": "Run the staged Hatter release built from exact 0.10.0 local registry archives, restart and compare adopted definition/binding/memory references. No sibling-source dependency or compatibility read."
+      "expectation": "Run one exact staged Hatter generation identified by its existing product release manifest and referenced dependency evidence. Pin the consumed registry archives by version/checksum and any declared source dependencies by immutable revision; do not substitute provider main or assume all components use 0.10.0. Restart and compare adopted definition/binding/memory references. No sibling-checkout dependencies or compatibility reads. The published baseline is a reference, not acceptance of this development generation."
     },
     {
       "id": "feedback-authority-replacement",
@@ -77,7 +101,12 @@
       "id": "feedback-hat-lifecycle",
       "actions": [],
       "implementationGap": "Full feedback lifecycle product acceptance pending.",
-      "expectation": "The same real-browser feedback journey verifies B6 and B7 with exact before/after snapshots, not separate mocked lifecycle actions."
+      "expectation": "The same real-browser feedback journey verifies feedback-lifecycle-independence and feedback-producer-removal, with the exact subject, role, adopted binding and current Grant required by feedback-binding-grant. Correlate exact before/after revisions, decisions and observations in one journey, not separate mocked lifecycle actions. The legacy B6/B7 numbering has no confirmed normative mapping and is not an acceptance reference.",
+      "relatedRequirements": [
+        "feedback-lifecycle-independence",
+        "feedback-producer-removal",
+        "feedback-binding-grant"
+      ]
     },
     {
       "id": "feedback-language-outcomes",
